@@ -1,6 +1,6 @@
 "use client";
 
-// import { SessionProvider } from "next-auth/react"
+import { SessionProvider } from "next-auth/react";
 import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 import { useState } from "react";
 
@@ -22,10 +22,10 @@ export function AppProviders({children}: {children: React.ReactNode}) {
 )
 
 return (
-    // <SessionProvider refetchInterval={30} refetchOnWindowFocus refetchWhenOffline={false}>
-    <QueryClientProvider client={queryClient}>
-        {children}
-    </QueryClientProvider>
-    // </SessionProvider>
+    <SessionProvider refetchInterval={30} refetchOnWindowFocus refetchWhenOffline={false}>
+        <QueryClientProvider client={queryClient}>
+            {children}
+        </QueryClientProvider>
+    </SessionProvider>
     )
 }

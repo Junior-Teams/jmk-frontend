@@ -58,12 +58,12 @@ export function Navbar() {
           <Button
             variant="outline"
             nativeButton={false}
-            render={<Link href="/about" />}
+            render={<Link href="/signin" />}
           >
-            Learn more
+            Masuk
           </Button>
           <Button nativeButton={false} render={<Link href="/features" />}>
-            Explore features
+            Daftar Sekarang
             <ArrowRight data-icon="inline-end" />
           </Button>
         </div>

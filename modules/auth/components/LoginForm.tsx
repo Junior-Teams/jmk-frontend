@@ -26,9 +26,9 @@ export function LoginForm({
     <form className={cn("flex flex-col gap-8", className)} {...props}>
       <FieldGroup>
         <div className="flex flex-col items-center gap-1 text-center">
-          <h1 className="text-2xl font-bold">Login to your account</h1>
+          <h1 className="text-2xl font-bold">Halo Marketers, Selamat Datang.</h1>
           <p className="text-sm text-balance text-muted-foreground">
-            Enter your email below to login to your account
+            Masukkan email Anda di bawah ini untuk login ke akun Anda
           </p>
         </div>
         <Field>
@@ -42,7 +42,7 @@ export function LoginForm({
               href="#"
               className="ml-auto text-sm underline-offset-4 hover:underline text-primary font-medium"
             >
-              Forgot your password?
+              Lupa Password?
             </a>
           </div>
           <div className="relative">
@@ -98,9 +98,9 @@ export function LoginForm({
           </Button>
           <FieldDescription className="text-center">
             Don&apos;t have an account?{" "}
-            <a href="#" className="underline underline-offset-4 text-primary font-medium hover:text-primary/80">
+            <Link href="/signup" className="underline underline-offset-4 text-primary font-medium hover:text-primary/80">
               Sign up
-            </a>
+            </Link>
           </FieldDescription>
         </Field>
       </FieldGroup>

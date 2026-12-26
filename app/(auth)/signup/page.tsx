@@ -1,5 +1,5 @@
+import RegisterPage from "@/modules/auth/pages/RegisterPage";
+
 export default function Page() {
-  return (
-    <>Sign Up page</>
-  )
+  return <RegisterPage />
 }

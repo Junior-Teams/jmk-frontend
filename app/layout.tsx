@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { AppProviders } from "./providers";
-import { Footer } from "@/components/footer";
-import { Navbar } from "@/components/navbar";
+import { Toaster } from "@/components/ui/toast";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-jakarta-sans",
@@ -32,9 +31,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <AppProviders>
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
+          {children}
+          <Toaster/>
         </AppProviders>
       </body>
     </html>

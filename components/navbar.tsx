@@ -56,7 +56,7 @@ export function Navbar() {
 
         <div className="hidden items-center gap-3 md:flex">
           <Button
-            variant="ghost"
+            variant="outline"
             nativeButton={false}
             render={<Link href="/about" />}
           >

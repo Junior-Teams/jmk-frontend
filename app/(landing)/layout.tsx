@@ -8,7 +8,7 @@ export default function LandingLayout({
   return (
     <div className="min-h-screen bg-white flex flex-col">
       <LandingHeader />
-      <main className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <main className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 mt-12">
         {children}
       </main>
     </div>

@@ -6,8 +6,8 @@ import { Button } from "../ui/button";
 
 export default function Hero() {
   return (
-    <section className="pb-16 pt-32 sm:pb-20 sm:pt-40 lg:pb-24 lg:pt-48">
-      <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+    <section className="pb-16 pt-22 sm:pb-20 sm:pt-40 lg:pb-24 lg:pt-32">
+      <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-16">
         <div className="flex flex-col items-start gap-6">
           <h1 className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
           Connecting Your Brand To Customer.

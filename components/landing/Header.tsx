@@ -30,14 +30,14 @@ const NAV_ITEMS: NavItem[] = [
   },
 ];
 
-const HEADER_GRADIENT =
-  "linear-gradient(135deg, #F6EBCE 0%, #E5BF89 60%, #F5F3EF 100%)";
+// const HEADER_GRADIENT =
+//   "linear-gradient(135deg, #F6EBCE 0%, #E5BF89 60%, #F5F3EF 100%)";
 
 function DesktopNavItem({ item }: { item: NavItem }) {
   return (
     <Link
       href={item.href}
-      className="flex items-center gap-1 px-4 py-2 rounded-full text-base font-semibold text-gray-900 hover:bg-black/10 transition-colors"
+      className="flex items-center gap-1 px-4 py-2 rounded-md text-base font-semibold text-gray-900 hover:bg-primary/10 transition-colors"
     >
       {item.label}
     </Link>
@@ -137,7 +137,7 @@ export default function LandingHeader() {
       className="fixed top-0 left-0 right-0 z-50 shadow-md bg-white"
     //   style={{ background: HEADER_GRADIENT }}
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ">
         <div className="flex h-20 items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 py-2">

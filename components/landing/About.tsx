@@ -10,7 +10,7 @@ export default function AboutUs() {
       <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div className="overflow-hidden rounded-sm bg-muted">
           <Image
-            src="/illustrations//landing/about.jpg"
+            src="/illustrations/about.jpg"
             alt="Tim UMKM sedang membahas pemasaran dan laporan bisnis"
             width={1200}
             height={800}
@@ -30,7 +30,7 @@ export default function AboutUs() {
          
               <div className="flex gap-4">
                 <p className="pt-1 text-base leading-7 text-muted-foreground sm:text-lg">
-                Catat Uang adalah aplikasi pencatatan keuangan yang dirancang untuk membantu individu dan usaha kecil mengelola arus kas harian. Dengan fitur lengkap seperti catat pendapatan, pengeluaran, transfer, utang, dan piutang. Aplikasi ini mudah digunakan dan dapat diakses dari komputer atau handphone.
+                Easy Marketing dibangun untuk membantu bisnis UMKM mengelola dan mengembangkan usaha mereka dengan lebih efektif. Dengan fitur-fitur yang lengkap, Easy Marketing memungkinkan pengguna untuk mencatat transaksi, mengelola inventaris, memantau laporan keuangan, dan meningkatkan strategi pemasaran mereka.
                 </p>
               </div>
         

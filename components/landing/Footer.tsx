@@ -17,7 +17,7 @@ const informationLinks = [
 export default function Footer() {
   return (
     <footer>
-      <section className="bg-[#F6EBCE]">
+      <section className="bg-secondary">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <div className="flex flex-col items-center justify-between gap-8 sm:flex-row">
             <div className="max-w-2xl">
@@ -121,7 +121,7 @@ export default function Footer() {
         </div>
       </section>
 
-      <div className="border-t border-white/15 bg-[#5D473B] text-primary-foreground">
+      <div className="border-t border-white/15 bg-primary text-primary-foreground">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-5 text-sm text-white/70 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
           <p>
             © {new Date().getFullYear()} Easy Marketing. Seluruh hak dilindungi.

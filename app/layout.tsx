@@ -16,11 +16,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Northstar — Focused work, clearly delivered",
-    template: "%s | Northstar",
+    default: "EasyMarketing — Focused work, clearly delivered",
+    template: "%s | EasyMarketing",
   },
   description:
-    "Northstar brings plans, people, and progress together in one focused workspace.",
+    "EasyMarketing brings plans, people, and progress together in one focused workspace.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

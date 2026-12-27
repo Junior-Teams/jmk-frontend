@@ -24,7 +24,7 @@ import {
 export const metadata: Metadata = {
   title: "Features",
   description:
-    "Explore the planning, collaboration, and progress features in Northstar.",
+    "Explore the planning, collaboration, and progress features in EasyMarketing.",
 };
 
 const features = [
@@ -70,7 +70,7 @@ export default function FeaturesPage() {
   return (
     <div>
       <section className="border-b border-border">
-        <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+        <div className="py-20 sm:py-28">
           <Badge variant="secondary" className="mb-6">
             Features
           </Badge>
@@ -78,13 +78,13 @@ export default function FeaturesPage() {
             The right structure, without the rigid process.
           </h1>
           <p className="mt-7 max-w-2xl text-lg leading-8 text-muted-foreground sm:text-xl">
-            Northstar gives your team a flexible foundation for planning,
+            EasyMarketing gives your team a flexible foundation for planning,
             collaborating, and learning from progress.
           </p>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+      <section className="py-20 sm:py-28">
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {features.map((feature) => (
             <Card key={feature.title} className="h-full">
@@ -103,7 +103,7 @@ export default function FeaturesPage() {
       </section>
 
       <section className="border-y border-border bg-muted/30">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-2 lg:items-center">
+        <div className="grid gap-12 py-20 sm:py-28 lg:grid-cols-2 lg:items-center">
           <div>
             <Blocks className="mb-5 size-8" />
             <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -132,7 +132,7 @@ export default function FeaturesPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
+      <section className="py-20 sm:py-28">
         <div className="flex flex-col gap-8 rounded-3xl border bg-background p-8 shadow-sm sm:p-12 md:flex-row md:items-end md:justify-between">
           <div>
             <Users className="mb-5 size-8" />
@@ -145,7 +145,7 @@ export default function FeaturesPage() {
             nativeButton={false}
             render={<Link href="/about" />}
           >
-            Meet Northstar
+            Meet EasyMarketing
             <ArrowRight data-icon="inline-end" />
           </Button>
         </div>

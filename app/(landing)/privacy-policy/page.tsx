@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How Northstar handles personal information.",
+  description: "How EasyMarketing handles personal information.",
 };
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
+    <div className="mx-auto max-w-3xl py-16 sm:py-24">
       <h1 className="text-4xl font-semibold tracking-tight">Privacy Policy</h1>
       <p className="mt-4 text-muted-foreground">
         Last updated: December 26, 2026
@@ -20,7 +20,7 @@ export default function PrivacyPolicyPage() {
           </h2>
           <p className="mt-3">
             We collect information you provide when creating an account,
-            contacting support, or using Northstar, including your name, email
+            contacting support, or using EasyMarketing, including your name, email
             address, and workspace content.
           </p>
         </section>

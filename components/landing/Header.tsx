@@ -18,7 +18,7 @@ const NAV_ITEMS: NavItem[] = [
   },
   {
     label: "Fitur",
-    href: "/features",
+    href: "#features",
   },
   {
     label: "Kebijakan Privasi",

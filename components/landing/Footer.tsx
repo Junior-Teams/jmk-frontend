@@ -107,7 +107,7 @@ export default function Footer() {
               </h2>
               <div className="mt-5 flex gap-3 text-sm leading-6 text-white/75">
                 <MapPin
-                  className="mt-0.5 size-4 shrink-0 text-[#E5BF89]"
+                  className="mt-0.5 size-4 shrink-0 text-primary-foreground"
                   aria-hidden="true"
                 />
                 <p>

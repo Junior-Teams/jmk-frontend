@@ -14,7 +14,7 @@ type NavItem = {
 const NAV_ITEMS: NavItem[] = [
   {
     label: "Tentang",
-    href: "/about",
+    href: "#about",
   },
   {
     label: "Fitur",

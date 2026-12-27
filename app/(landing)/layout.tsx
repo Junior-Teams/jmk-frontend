@@ -1,3 +1,4 @@
+import Footer from "@/components/landing/Footer";
 import LandingHeader from "@/components/landing/Header";
 
 export default function LandingLayout({
@@ -11,6 +12,7 @@ export default function LandingLayout({
       <main className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 mt-12">
         {children}
       </main>
+      <Footer/>
     </div>
   );
 }

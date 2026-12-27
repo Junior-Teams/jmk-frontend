@@ -38,7 +38,7 @@ export default function Footer() {
               href="/signup"
               className="mt-8 inline-flex items-center justify-center gap-2 rounded-sm bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-[#5D473B] lg:mt-0"
             >
-              Mulai Bangung Bisnis Anda Tumbuh
+              Mulai Bangun Bisnis Anda Tumbuh
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </div>

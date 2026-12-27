@@ -55,7 +55,7 @@ const faqItems: FaqItem[] = [
 
 export default function Faq() {
   return (
-    <section className="py-16 sm:py-20 lg:py-24">
+    <section data-aos="fade-up" className="py-16 sm:py-20 lg:py-24">
       <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">

@@ -6,7 +6,7 @@ import { ArrowRight } from "lucide-react";
 
 export default function AboutUs() {
   return (
-    <section className="py-16 sm:py-20 lg:py-24">
+    <section data-aos="fade-up" className="py-16 sm:py-20 lg:py-24">
       <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div className="overflow-hidden rounded-sm bg-muted">
           <Image

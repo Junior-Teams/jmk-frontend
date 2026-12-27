@@ -1,3 +1,5 @@
+"use client"
+
 import { cn } from "cn"
 
 import { Button } from "@/components/ui/button"
@@ -10,6 +12,7 @@ import {
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import Link from "next/link"
+import { signIn } from "next-auth/react"
 
 export function RegisterForm({
   className,
@@ -53,7 +56,11 @@ export function RegisterForm({
         </Field>
         <FieldSeparator>Or continue with</FieldSeparator>
         <Field>
-          <Button variant="outline" type="button">
+          <Button
+            variant="outline"
+            type="button"
+            onClick={() => signIn("google", { callbackUrl: "/dashboard" })}
+          >
             <svg
               width="18"
               height="18"

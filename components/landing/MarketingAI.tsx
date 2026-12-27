@@ -1,5 +1,7 @@
 import {
+  Bot,
   ChartNoAxesCombined,
+  RobotArm,
   ShieldCheck,
   Sparkles,
   WalletCards,
@@ -35,7 +37,7 @@ const capabilities: Capability[] = [
 
 export default function MarketingAI() {
   return (
-    <section className="py-16 sm:py-20 lg:py-24">
+    <section data-aos="fade-up" className="py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-3xl text-center">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
           AI Marketing
@@ -56,7 +58,7 @@ export default function MarketingAI() {
           <div className="flex flex-col justify-between rounded-2xl border border-white/80 bg-white/70 p-6 sm:p-8">
             <div>
               <div className="flex size-12 items-center justify-center rounded-full bg-primary text-white">
-                <Sparkles className="size-5" aria-hidden="true" />
+                <Bot className="size-5" aria-hidden="true" />
               </div>
               <p className="mt-8 text-sm font-semibold uppercase tracking-[0.16em] text-primary">
                 Autonomous Budgeting

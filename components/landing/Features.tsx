@@ -48,7 +48,7 @@ const features: Feature[] = [
 
 export default function LandingFeatures() {
   return (
-    <section data-aos="fade-up" className="py-16 sm:py-20 lg:py-24">
+    <section id="features" data-aos="fade-up" className="scroll-mt-24 py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-3xl text-center">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
           Fitur Utama

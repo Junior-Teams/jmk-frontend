@@ -10,7 +10,7 @@ export default function LandingLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-white flex flex-col">
+    <div className="min-h-screen overflow-x-clip bg-white flex flex-col">
       <AosInit />
       <LandingHeader />
       <main className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 mt-12">

@@ -1,8 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { AppProviders } from "./providers";
 import { Toaster } from "@/components/ui/toast";
+import { ServiceWorkerRegister } from "@/components/pwa/ServiceWorkerRegister";
+import { siteConfig } from "@/lib/site";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-jakarta-sans",
@@ -14,13 +16,55 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// favicon.ico, icon.png, apple-icon.png, manifest.ts and opengraph-image.tsx
+// in this folder are picked up automatically by the Metadata API.
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
+  applicationName: siteConfig.name,
   title: {
-    default: "EasyMarketing — Focused work, clearly delivered",
-    template: "%s | EasyMarketing",
+    default: siteConfig.title,
+    template: `%s | ${siteConfig.name}`,
   },
-  description:
-    "EasyMarketing brings plans, people, and progress together in one focused workspace.",
+  description: siteConfig.description,
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
+  category: "business",
+  openGraph: {
+    type: "website",
+    siteName: siteConfig.name,
+    title: siteConfig.title,
+    description: siteConfig.description,
+    url: "/",
+    locale: siteConfig.locale,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.title,
+    description: siteConfig.description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  appleWebApp: {
+    title: siteConfig.name,
+    statusBarStyle: "default",
+  },
+  formatDetection: {
+    telephone: false,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: siteConfig.colors.brand,
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -34,6 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
           <Toaster/>
         </AppProviders>
+        <ServiceWorkerRegister />
       </body>
     </html>
   );

@@ -47,7 +47,7 @@ export default function MarketingAI() {
           <span className="block text-primary">tetap berada di tangan Anda</span>
         </h2>
         <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
-          Easy Marketing dirancang untuk mengubah data performa menjadi
+          Marketify dirancang untuk mengubah data performa menjadi
           keputusan anggaran yang adaptif bukan sekadar rekomendasi yang harus
           Anda jalankan sendiri.
         </p>

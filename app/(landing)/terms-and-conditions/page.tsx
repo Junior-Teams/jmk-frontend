@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
-  description: "Terms and conditions for using EasyMarketing.",
+  description: "Terms and conditions for using Marketify.",
+  alternates: { canonical: "/terms-and-conditions" },
 };
 
 export default function TermsAndConditionsPage() {
@@ -18,10 +19,10 @@ export default function TermsAndConditionsPage() {
       <div className="mt-10 space-y-8 text-base leading-7 text-muted-foreground">
         <section>
           <h2 className="text-xl font-semibold text-foreground">
-            Using EasyMarketing
+            Using Marketify
           </h2>
           <p className="mt-3">
-            By creating an account or using EasyMarketing, you agree to use the
+            By creating an account or using Marketify, you agree to use the
             service lawfully and to keep your account information accurate and
             secure.
           </p>
@@ -54,7 +55,7 @@ export default function TermsAndConditionsPage() {
           </h2>
           <p className="mt-3">
             We may update these terms as the service evolves. Continued use of
-            EasyMarketing after changes take effect means you accept the updated
+            Marketify after changes take effect means you accept the updated
             terms.
           </p>
         </section>

@@ -57,7 +57,7 @@ export default function LandingFeatures() {
           Lima kemampuan utama untuk menjalankan usaha UMKM
         </h2>
         <p className="mt-4 text-base leading-7 text-muted-foreground sm:text-lg">
-          Dari pencatatan sampai pemasaran, Easy Marketing membantu setiap
+          Dari pencatatan sampai pemasaran, Marketify membantu setiap
           langkah bisnis berjalan lebih terarah.
         </p>
       </div>

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How EasyMarketing handles personal information.",
+  description: "How Marketify handles personal information.",
+  alternates: { canonical: "/privacy-policy" },
 };
 
 export default function PrivacyPolicyPage() {
@@ -20,7 +21,7 @@ export default function PrivacyPolicyPage() {
           </h2>
           <p className="mt-3">
             We collect information you provide when creating an account,
-            contacting support, or using EasyMarketing, including your name, email
+            contacting support, or using Marketify, including your name, email
             address, and workspace content.
           </p>
         </section>

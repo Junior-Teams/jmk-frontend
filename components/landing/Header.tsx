@@ -142,9 +142,9 @@ export default function LandingHeader() {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 py-2">
             <Image
-              src="/logo/logo.webp"
+              src="/logo/logo.png"
               alt="Logo Team"
-              width={120}
+              width={200}
               height={80}
               className="object-contain"
             />

@@ -24,7 +24,8 @@ import {
 export const metadata: Metadata = {
   title: "Features",
   description:
-    "Explore the planning, collaboration, and progress features in EasyMarketing.",
+    "Explore the planning, collaboration, and progress features in Marketify.",
+  alternates: { canonical: "/features" },
 };
 
 const features = [
@@ -78,7 +79,7 @@ export default function FeaturesPage() {
             The right structure, without the rigid process.
           </h1>
           <p className="mt-7 max-w-2xl text-lg leading-8 text-muted-foreground sm:text-xl">
-            EasyMarketing gives your team a flexible foundation for planning,
+            Marketify gives your team a flexible foundation for planning,
             collaborating, and learning from progress.
           </p>
         </div>
@@ -145,7 +146,7 @@ export default function FeaturesPage() {
             nativeButton={false}
             render={<Link href="/about" />}
           >
-            Meet EasyMarketing
+            Meet Marketify
             <ArrowRight data-icon="inline-end" />
           </Button>
         </div>

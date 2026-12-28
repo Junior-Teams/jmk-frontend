@@ -17,7 +17,7 @@ export default function Hero() {
           </h1>
 
           <p className="max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
-            Easy Marketing adalah platform yang dirancang untuk membantu bisnis UMKM mengelola dan mengembangkan usaha mereka dengan lebih efektif. Dengan fitur-fitur yang lengkap, Easy Marketing memungkinkan pengguna untuk mencatat transaksi, mengelola inventaris, memantau laporan keuangan, dan meningkatkan strategi pemasaran mereka.
+            Marketify adalah platform yang dirancang untuk membantu bisnis UMKM mengelola dan mengembangkan usaha mereka dengan lebih efektif. Dengan fitur-fitur yang lengkap, Marketify memungkinkan pengguna untuk mencatat transaksi, mengelola inventaris, memantau laporan keuangan, dan meningkatkan strategi pemasaran mereka.
           </p>
           <div className="flex flex-row gap-6">
              <Button

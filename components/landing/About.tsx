@@ -21,7 +21,7 @@ export default function AboutUs() {
 
         <div className="flex flex-col gap-6">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
-            Tentang EasyMarketing
+            Tentang Marketify
           </p>
           <h2 className=" text-3xl font-semibold tracking-tight sm:text-4xl leading-normal">
             Satu platform untuk mengatur dan mengembangkan usaha UMKM
@@ -30,7 +30,7 @@ export default function AboutUs() {
          
               <div className="flex gap-4">
                 <p className="pt-1 text-base leading-7 text-muted-foreground sm:text-lg">
-                Easy Marketing dibangun untuk membantu bisnis UMKM mengelola dan mengembangkan usaha mereka dengan lebih efektif. Dengan fitur-fitur yang lengkap, Easy Marketing memungkinkan pengguna untuk mencatat transaksi, mengelola inventaris, memantau laporan keuangan, dan meningkatkan strategi pemasaran mereka.
+                Marketify dibangun untuk membantu bisnis UMKM mengelola dan mengembangkan usaha mereka dengan lebih efektif. Dengan fitur-fitur yang lengkap, Marketify memungkinkan pengguna untuk mencatat transaksi, mengelola inventaris, memantau laporan keuangan, dan meningkatkan strategi pemasaran mereka.
                 </p>
               </div>
         

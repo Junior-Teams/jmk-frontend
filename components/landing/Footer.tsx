@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 
 const platformLinks = [
-  { label: "Tentang Easy Marketing", href: "/about" },
+  { label: "Tentang Marketify", href: "/about" },
   { label: "Fitur Utama", href: "/features" },
   { label: "Masuk", href: "/signin" },
   { label: "Daftar", href: "/signup" },
@@ -28,7 +28,7 @@ export default function Footer() {
                 Kelola bisnis tanpa kehilangan konteks
               </h2>
               <p className="mt-4 max-w-xl text-base leading-7 text-muted-foreground">
-                Easy Marketing menghubungkan pencatatan keuangan, stok bahan
+                Marketify menghubungkan pencatatan keuangan, stok bahan
                 baku, estimasi biaya, dan aktivitas pemasaran dalam satu
                 tampilan yang lebih mudah dipantau.
               </p>
@@ -51,11 +51,11 @@ export default function Footer() {
             <div>
               <Link href="/" aria-label="Kembali ke beranda">
                 <Image
-                  src="/logo/logo.webp"
-                  alt="Easy Marketing"
-                  width={180}
+                  src="/logo/logo.png"
+                  alt="Marketify"
+                  width={190}
                   height={80}
-                  className="h-14 w-auto object-contain"
+                  className="h-16 w-auto object-contain"
                 />
               </Link>
               <p className="mt-5 max-w-sm text-sm leading-6 font-medium">
@@ -124,7 +124,7 @@ export default function Footer() {
       <div className="border-t border-white/15 bg-primary text-primary-foreground">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-5 text-sm text-white/70 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
           <p>
-            © {new Date().getFullYear()} Easy Marketing. Seluruh hak dilindungi.
+            © {new Date().getFullYear()} Marketify. Seluruh hak dilindungi.
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             {informationLinks.map((link) => (

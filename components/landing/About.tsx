@@ -10,7 +10,7 @@ export default function AboutUs() {
       <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div className="overflow-hidden rounded-sm bg-muted">
           <Image
-            src="/illustrations/about.jpg"
+            src="/illustrations/landing/about.jpg"
             alt="Tim UMKM sedang membahas pemasaran dan laporan bisnis"
             width={1200}
             height={800}

@@ -51,7 +51,7 @@ export default function Footer() {
             <div>
               <Link href="/" aria-label="Kembali ke beranda">
                 <Image
-                  src="/logo/logo.png"
+                  src="/logo/logo-white.png"
                   alt="Marketify"
                   width={190}
                   height={80}

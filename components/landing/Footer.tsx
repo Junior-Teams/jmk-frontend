@@ -115,7 +115,7 @@ export default function Footer() {
                 <p>
                   Indonesia
                   <br />
-                 Jl . Raya Bogor No. 24, RT.01/RW.02, Kec. Cimanggis, Kota Depok, Jawa Barat 16452
+                 Jl . Ciherang Kidul. 35, RT.02/RW.02, Kec. Ciomas, Kabupaten Bogor, Jawa Barat 16610
                 </p>
               </div>
             </div>

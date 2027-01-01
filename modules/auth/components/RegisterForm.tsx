@@ -1,58 +1,193 @@
 "use client"
 
+import Link from "next/link"
+import { useRouter } from "next/navigation"
+import { Loader2 } from "lucide-react"
 import { cn } from "cn"
+import { signIn } from "next-auth/react"
+import { Controller, useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
 
 import { Button } from "@/components/ui/button"
 import {
   Field,
   FieldDescription,
+  FieldError,
   FieldGroup,
   FieldLabel,
   FieldSeparator,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import Link from "next/link"
-import { signIn } from "next-auth/react"
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+import { registerAccount } from "../actions"
+import {
+  BUSINESS_CATEGORIES,
+  registerSchema,
+  type RegisterInput,
+  type RegisterValues,
+} from "../schemas"
+import { PasswordInput } from "./PasswordInput"
+
+const CATEGORY_ITEMS = BUSINESS_CATEGORIES.map((category) => ({
+  label: category,
+  value: category,
+}))
 
 export function RegisterForm({
   className,
   ...props
 }: React.ComponentProps<"form">) {
+  const router = useRouter()
+  const {
+    control,
+    register,
+    handleSubmit,
+    setError,
+    formState: { errors, isSubmitting },
+  } = useForm<RegisterInput, unknown, RegisterValues>({
+    resolver: zodResolver(registerSchema),
+    defaultValues: {
+      businessName: "",
+      category: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
+    },
+  })
+
+  const onSubmit = handleSubmit(async (values) => {
+    const result = await registerAccount(values)
+    if (!result.ok) {
+      if (result.field) {
+        setError(result.field, { message: result.error }, { shouldFocus: true })
+      } else {
+        setError("root.server", { message: result.error })
+      }
+      return
+    }
+
+    // Account exists now; open a session through the same login flow.
+    const login = await signIn("credentials", {
+      email: values.email,
+      password: values.password,
+      redirect: false,
+    })
+    if (login?.error) {
+      router.push("/signin")
+      return
+    }
+    router.push("/dashboard")
+  })
+
   return (
-    <form className={cn("flex flex-col gap-6", className)} {...props}>
+    <form
+      className={cn("flex flex-col gap-6", className)}
+      onSubmit={onSubmit}
+      noValidate
+      {...props}
+    >
       <FieldGroup>
         <div className="flex flex-col items-center gap-1 text-center">
-          <h1 className="text-2xl font-bold">Create your account</h1>
+          <h1 className="text-2xl font-bold">Buat akun Marketify</h1>
           <p className="text-sm text-balance text-muted-foreground">
-            Fill in the form below to create your account
+            Isi data usaha Anda di bawah ini untuk mulai menggunakan Marketify
           </p>
         </div>
-        <Field>
-          <FieldLabel htmlFor="name">Full Name</FieldLabel>
-          <Input id="name" type="text" placeholder="John Doe" required />
+        <Field data-invalid={Boolean(errors.businessName)}>
+          <FieldLabel htmlFor="businessName">Nama Usaha</FieldLabel>
+          <Input
+            id="businessName"
+            type="text"
+            autoComplete="organization"
+            placeholder="Kedai Kopi Senja"
+            aria-invalid={Boolean(errors.businessName)}
+            {...register("businessName")}
+          />
+          <FieldError errors={[errors.businessName]} />
         </Field>
-        <Field>
+        <Field data-invalid={Boolean(errors.category)}>
+          <FieldLabel htmlFor="category">Kategori Usaha</FieldLabel>
+          <Controller
+            control={control}
+            name="category"
+            render={({ field }) => (
+              <Select
+                items={CATEGORY_ITEMS}
+                value={field.value || null}
+                onValueChange={(value) => field.onChange(value ?? "")}
+              >
+                <SelectTrigger
+                  id="category"
+                  ref={field.ref}
+                  onBlur={field.onBlur}
+                  aria-invalid={Boolean(errors.category)}
+                  className="h-12 w-full rounded-[4px] bg-background pr-3 pl-4 text-base data-[size=default]:h-12"
+                >
+                  <SelectValue placeholder="Pilih kategori usaha" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    {CATEGORY_ITEMS.map((item) => (
+                      <SelectItem key={item.value} value={item.value}>
+                        {item.label}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+            )}
+          />
+          <FieldError errors={[errors.category]} />
+        </Field>
+        <Field data-invalid={Boolean(errors.email)}>
           <FieldLabel htmlFor="email">Email</FieldLabel>
-          <Input id="email" type="email" placeholder="m@example.com" required />
-          <FieldDescription>
-            We&apos;ll use this to contact you. We will not share your email
-            with anyone else.
-          </FieldDescription>
+          <Input
+            id="email"
+            type="email"
+            autoComplete="email"
+            placeholder="m@example.com"
+            aria-invalid={Boolean(errors.email)}
+            {...register("email")}
+          />
+          <FieldError errors={[errors.email]} />
         </Field>
-        <Field>
+        <Field data-invalid={Boolean(errors.password)}>
           <FieldLabel htmlFor="password">Password</FieldLabel>
-          <Input id="password" type="password" required />
-          <FieldDescription>
-            Must be at least 8 characters long.
-          </FieldDescription>
+          <PasswordInput
+            id="password"
+            autoComplete="new-password"
+            aria-invalid={Boolean(errors.password)}
+            {...register("password")}
+          />
+          {errors.password ? (
+            <FieldError errors={[errors.password]} />
+          ) : (
+            <FieldDescription>Minimal 8 karakter.</FieldDescription>
+          )}
+        </Field>
+        <Field data-invalid={Boolean(errors.confirmPassword)}>
+          <FieldLabel htmlFor="confirmPassword">Konfirmasi Password</FieldLabel>
+          <PasswordInput
+            id="confirmPassword"
+            autoComplete="new-password"
+            aria-invalid={Boolean(errors.confirmPassword)}
+            {...register("confirmPassword")}
+          />
+          <FieldError errors={[errors.confirmPassword]} />
         </Field>
         <Field>
-          <FieldLabel htmlFor="confirm-password">Confirm Password</FieldLabel>
-          <Input id="confirm-password" type="password" required />
-          <FieldDescription>Please confirm your password.</FieldDescription>
-        </Field>
-        <Field>
-          <Button type="submit">Create Account</Button>
+          <FieldError errors={[errors.root?.server]} />
+          <Button type="submit" disabled={isSubmitting}>
+            {isSubmitting && <Loader2 className="animate-spin" />}
+            Buat Akun
+          </Button>
         </Field>
         <FieldSeparator>Or continue with</FieldSeparator>
         <Field>

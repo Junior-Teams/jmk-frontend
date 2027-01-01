@@ -2,53 +2,67 @@
 
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
-import { useState } from "react"
-import { Eye, EyeOff, Loader2 } from "lucide-react"
+import { Loader2 } from "lucide-react"
 import { cn } from "cn"
 import { signIn } from "next-auth/react"
+import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
 
 import { Button } from "@/components/ui/button"
 import {
   Field,
   FieldDescription,
+  FieldError,
   FieldGroup,
   FieldLabel,
   FieldSeparator,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { usePasswordVisibility } from "../hooks/use-password-visibility"
+import { loginSchema, type LoginValues } from "../schemas"
+import { PasswordInput } from "./PasswordInput"
 
 export function LoginForm({
   className,
   ...props
 }: React.ComponentProps<"form">) {
-  const { isVisible, toggleVisibility, inputType } =
-    usePasswordVisibility()
   const router = useRouter()
   const callbackUrl = useSearchParams().get("callbackUrl") ?? "/dashboard"
-  const [error, setError] = useState<string | null>(null)
-  const [pending, setPending] = useState(false)
+  const {
+    register,
+    handleSubmit,
+    setError,
+    formState: { errors, isSubmitting },
+  } = useForm<LoginValues>({
+    resolver: zodResolver(loginSchema),
+    defaultValues: { email: "", password: "" },
+  })
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const form = new FormData(event.currentTarget)
-    setPending(true)
-    setError(null)
+  // next-auth's credentials provider calls POST <BASE_URL_BACKEND>/api/auth/login.
+  const onSubmit = handleSubmit(async ({ email, password }) => {
     const result = await signIn("credentials", {
-      email: form.get("email"),
-      password: form.get("password"),
+      email,
+      password,
       redirect: false,
     })
-    setPending(false)
     if (result?.error) {
-      setError(result.error === "CredentialsSignin" ? "Email atau password salah." : result.error)
+      setError("root.server", {
+        message:
+          result.error === "CredentialsSignin"
+            ? "Email atau password salah."
+            : result.error,
+      })
       return
     }
     router.push(callbackUrl)
-  }
+  })
 
   return (
-    <form className={cn("flex flex-col gap-8", className)} onSubmit={handleSubmit} {...props}>
+    <form
+      className={cn("flex flex-col gap-8", className)}
+      onSubmit={onSubmit}
+      noValidate
+      {...props}
+    >
       <FieldGroup>
         <div className="flex flex-col items-center gap-1 text-center">
           <h1 className="text-2xl font-bold">Halo Marketers, Selamat Datang.</h1>
@@ -56,11 +70,19 @@ export function LoginForm({
             Masukkan email Anda di bawah ini untuk login ke akun Anda
           </p>
         </div>
-        <Field>
+        <Field data-invalid={Boolean(errors.email)}>
           <FieldLabel htmlFor="email">Email</FieldLabel>
-          <Input id="email" name="email" type="email" autoComplete="email" placeholder="m@example.com" required />
+          <Input
+            id="email"
+            type="email"
+            autoComplete="email"
+            placeholder="m@example.com"
+            aria-invalid={Boolean(errors.email)}
+            {...register("email")}
+          />
+          <FieldError errors={[errors.email]} />
         </Field>
-        <Field>
+        <Field data-invalid={Boolean(errors.password)}>
           <div className="flex items-center">
             <FieldLabel htmlFor="password">Password</FieldLabel>
             <a
@@ -70,57 +92,39 @@ export function LoginForm({
               Lupa Password?
             </a>
           </div>
-          <div className="relative">
-            <Input
-              id="password"
-              name="password"
-              autoComplete="current-password"
-              type={inputType}
-              className="pr-12"
-              required
-            />
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon-lg"
-              className="absolute right-1 top-1/2 -translate-y-1/2 active:not-aria-[haspopup]:-translate-y-1/2"
-              onClick={toggleVisibility}
-              aria-label={isVisible ? "Hide password" : "Show password"}
-              aria-pressed={isVisible}
-            >
-              {isVisible ? <EyeOff /> : <Eye />}
-            </Button>
-          </div>
+          <PasswordInput
+            id="password"
+            autoComplete="current-password"
+            aria-invalid={Boolean(errors.password)}
+            {...register("password")}
+          />
+          <FieldError errors={[errors.password]} />
         </Field>
         <Field>
-          {error && (
-            <p role="alert" className="text-sm text-destructive">
-              {error}
-            </p>
-          )}
-          <Button type="submit" disabled={pending}>
-            {pending && <Loader2 className="animate-spin" />}
+          <FieldError errors={[errors.root?.server]} />
+          <Button type="submit" disabled={isSubmitting}>
+            {isSubmitting && <Loader2 className="animate-spin" />}
             Login
           </Button>
           <p className="text-center text-xs leading-5 text-muted-foreground">
-            By proceeding, you agree to our{" "}
+           Dengan menggunakan marketify, Anda menyetujui{" "}
             <Link
               href="/terms-and-conditions"
-              className="font-medium text-primary underline-offset-4 hover:underline"
+              className="font-medium text-primary underline-offset-4 underline"
             >
-              Terms &amp; Conditions
+              Syarat & Ketentuan
             </Link>{" "}
             and{" "}
             <Link
               href="/privacy-policy"
-              className="font-medium text-primary underline-offset-4 hover:underline"
+              className="font-medium text-primary underline-offset-4 underline"
             >
-              Privacy Policy
+              Kebijakan Privasi
             </Link>
             .
           </p>
         </Field>
-        <FieldSeparator>Or continue with</FieldSeparator>
+        <FieldSeparator>Atau lanjutkan dengan</FieldSeparator>
         <Field>
           <Button
             variant="outline"
@@ -133,12 +137,12 @@ export function LoginForm({
                               <path fill="#FBBC05" d="M3.97 10.73c-.18-.54-.28-1.12-.28-1.73s.1-1.19.28-1.73V4.94H.99C.36 6.23 0 7.59 0 9s.36 2.77.99 4.06l2.98-2.33z"></path>
                               <path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.43 1.33l2.57-2.57C13.46.98 11.42 0 9 0 5.48 0 2.47 2.22.99 4.94l2.98 2.33C4.68 5.16 6.66 3.58 9 3.58z"></path>
                             </svg>
-            Login with Google
+           Login menggunakan Google
           </Button>
           <FieldDescription className="text-center">
-            Don&apos;t have an account?{" "}
+           Belum punya akun?{" "}
             <Link href="/signup" className="underline underline-offset-4 text-primary font-medium hover:text-primary/80">
-              Sign up
+              Daftar
             </Link>
           </FieldDescription>
         </Field>

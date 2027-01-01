@@ -1,7 +1,9 @@
 "use client"
 
 import Link from "next/link"
-import { Eye, EyeOff } from "lucide-react"
+import { useRouter, useSearchParams } from "next/navigation"
+import { useState } from "react"
+import { Eye, EyeOff, Loader2 } from "lucide-react"
 import { cn } from "cn"
 import { signIn } from "next-auth/react"
 
@@ -22,9 +24,31 @@ export function LoginForm({
 }: React.ComponentProps<"form">) {
   const { isVisible, toggleVisibility, inputType } =
     usePasswordVisibility()
+  const router = useRouter()
+  const callbackUrl = useSearchParams().get("callbackUrl") ?? "/dashboard"
+  const [error, setError] = useState<string | null>(null)
+  const [pending, setPending] = useState(false)
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const form = new FormData(event.currentTarget)
+    setPending(true)
+    setError(null)
+    const result = await signIn("credentials", {
+      email: form.get("email"),
+      password: form.get("password"),
+      redirect: false,
+    })
+    setPending(false)
+    if (result?.error) {
+      setError(result.error === "CredentialsSignin" ? "Email atau password salah." : result.error)
+      return
+    }
+    router.push(callbackUrl)
+  }
 
   return (
-    <form className={cn("flex flex-col gap-8", className)} {...props}>
+    <form className={cn("flex flex-col gap-8", className)} onSubmit={handleSubmit} {...props}>
       <FieldGroup>
         <div className="flex flex-col items-center gap-1 text-center">
           <h1 className="text-2xl font-bold">Halo Marketers, Selamat Datang.</h1>
@@ -34,7 +58,7 @@ export function LoginForm({
         </div>
         <Field>
           <FieldLabel htmlFor="email">Email</FieldLabel>
-          <Input id="email" type="email" placeholder="m@example.com" required />
+          <Input id="email" name="email" type="email" autoComplete="email" placeholder="m@example.com" required />
         </Field>
         <Field>
           <div className="flex items-center">
@@ -49,6 +73,8 @@ export function LoginForm({
           <div className="relative">
             <Input
               id="password"
+              name="password"
+              autoComplete="current-password"
               type={inputType}
               className="pr-12"
               required
@@ -67,7 +93,15 @@ export function LoginForm({
           </div>
         </Field>
         <Field>
-          <Button type="submit">Login</Button>
+          {error && (
+            <p role="alert" className="text-sm text-destructive">
+              {error}
+            </p>
+          )}
+          <Button type="submit" disabled={pending}>
+            {pending && <Loader2 className="animate-spin" />}
+            Login
+          </Button>
           <p className="text-center text-xs leading-5 text-muted-foreground">
             By proceeding, you agree to our{" "}
             <Link
@@ -91,7 +125,7 @@ export function LoginForm({
           <Button
             variant="outline"
             type="button"
-            onClick={() => signIn("google", { callbackUrl: "/dashboard" })}
+            onClick={() => signIn("google", { callbackUrl })}
           >
             <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                               <path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84c-.21 1.12-.84 2.07-1.8 2.71v2.26h2.92c1.71-1.58 2.7-3.9 2.7-6.61z"></path>

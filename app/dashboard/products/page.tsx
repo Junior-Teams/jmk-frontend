@@ -1,10 +1,13 @@
+import type { Metadata } from "next";
+
+import { ModulePage } from "@/components/dashboard/module-page";
+import { getNavPage } from "@/components/dashboard/nav-config";
+
+const URL = "/dashboard/products";
+const page = getNavPage(URL);
+
+export const metadata: Metadata = { title: page.title, description: page.description };
+
 export default function ProductsPage() {
-  return (
-    <section>
-      <h1 className="text-2xl font-semibold">Products</h1>
-      <p className="mt-2 text-muted-foreground">
-        Product dashboard page.
-      </p>
-    </section>
-  )
+  return <ModulePage url={URL} />;
 }

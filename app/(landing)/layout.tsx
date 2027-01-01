@@ -1,5 +1,3 @@
-import "aos/dist/aos.css";
-
 import AosInit from "@/components/landing/AosInit";
 import Footer from "@/components/landing/Footer";
 import LandingHeader from "@/components/landing/Header";

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import AboutUs from "@/components/landing/About";
+import AIIntegrations from "@/components/landing/AIIntegrations";
 import AgentLoop from "@/components/landing/AgentLoop";
 import AgentShowcase from "@/components/landing/AgentShowcase";
 import Faq from "@/components/landing/Faq";
@@ -19,6 +20,7 @@ export default function Page() {
     <>
       <Hero />
       <AboutUs />
+      <AIIntegrations />
       <LandingFeatures />
       <MarketingAI />
       <AgentShowcase />

@@ -58,6 +58,8 @@
 
   --animate-marquee: marquee 32s linear infinite;
   --animate-float: float 6s ease-in-out infinite;
+  /* On-load entrance (no JS needed), e.g. the hero: animate-fade-up + [animation-delay:150ms] */
+  --animate-fade-up: aos-fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Semantic tokens -> Tailwind utilities (bg-primary, text-muted-foreground, ...) */
@@ -110,6 +112,10 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  /* Inline so --orbit-duration resolves on the element (set it via style) */
+  --animate-orbit: orbit-spin var(--orbit-duration, 40s) linear infinite;
+  --animate-orbit-reverse: orbit-spin var(--orbit-duration, 40s) linear infinite reverse;
+  --animate-pulse-ring: pulse-ring 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 @keyframes marquee {
@@ -120,6 +126,70 @@
 @keyframes float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-8px); }
+}
+
+@keyframes orbit-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+
+/* ==========================================================================
+   Scroll reveal — driven by components/landing/AosInit.tsx
+   Markup: data-aos="fade-up" (fade | fade-down | fade-left | fade-right |
+   zoom-in), optional data-aos-delay / data-aos-duration in ms.
+   Elements are only hidden after JS sets html.aos-ready, so the page is
+   never blank while scripts load. Keyframe animations (not transitions)
+   so they don't fight Tailwind's hover transitions on the same element.
+   ========================================================================== */
+@keyframes aos-fade-up {
+  from { opacity: 0; transform: translate3d(0, 28px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes aos-fade-down {
+  from { opacity: 0; transform: translate3d(0, -28px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes aos-fade-left {
+  from { opacity: 0; transform: translate3d(28px, 0, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes aos-fade-right {
+  from { opacity: 0; transform: translate3d(-28px, 0, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes aos-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes aos-zoom-in {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+
+html.aos-ready [data-aos]:not(.aos-animate) {
+  opacity: 0;
+}
+[data-aos].aos-animate {
+  animation-name: aos-fade-up;
+  animation-duration: var(--aos-duration, 800ms);
+  animation-delay: var(--aos-delay, 0ms);
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  /* backwards: after finishing, the element's own opacity/transform apply */
+  animation-fill-mode: backwards;
+}
+[data-aos="fade"].aos-animate { animation-name: aos-fade; }
+[data-aos="fade-down"].aos-animate { animation-name: aos-fade-down; }
+[data-aos="fade-left"].aos-animate { animation-name: aos-fade-left; }
+[data-aos="fade-right"].aos-animate { animation-name: aos-fade-right; }
+[data-aos="zoom-in"].aos-animate { animation-name: aos-zoom-in; }
+[data-aos].aos-instant { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-aos].aos-animate { animation: none; }
 }
 
 /* Light theme — warm off-white surfaces, cocoa primary, cream/sand accents */

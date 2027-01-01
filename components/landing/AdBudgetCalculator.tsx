@@ -126,16 +126,16 @@ export default function AdBudgetCalculator() {
   const result = calculate(values);
 
   return (
-    <section className="py-16 sm:py-20 lg:py-24">
+    <section id="kalkulator" className="scroll-mt-24 py-16 sm:py-20 lg:py-24">
       <div className="rounded-md bg-[#F6EBCE]/50 px-5 py-12 sm:px-10 lg:px-14 lg:py-16">
-        <div data-aos="fade-up" className="max-w-3xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
+        <div className="max-w-3xl">
+          <p data-aos="fade-up" className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
             Sebelum Beriklan
           </p>
-          <h2 className="mt-3 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+          <h2 data-aos="fade-up" data-aos-delay="100" className="mt-3 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
             Berapa budget iklan yang aman untuk produk Anda?
           </h2>
-          <p className="mt-4 text-base leading-7 text-muted-foreground sm:text-lg">
+          <p data-aos="fade-up" data-aos-delay="200" className="mt-4 text-base leading-7 text-muted-foreground sm:text-lg">
             Isi angka produk Anda di bawah.{" "}
             <span className="font-semibold text-foreground">
               Hitungan ini yang dipakai agen Marketify sebelum mengusulkan iklan
@@ -145,7 +145,7 @@ export default function AdBudgetCalculator() {
         </div>
 
         <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-16">
-          <div className="grid content-start gap-5 sm:grid-cols-2">
+          <div data-aos="fade-up" data-aos-delay="100" className="grid content-start gap-5 sm:grid-cols-2">
             <MoneyField label="Harga jual per produk" prefix="Rp" value={values.price} onChange={set("price")} />
             <MoneyField
               label="HPP per produk"
@@ -175,7 +175,7 @@ export default function AdBudgetCalculator() {
             />
           </div>
 
-          <div className="flex flex-col gap-6">
+          <div data-aos="fade-up" data-aos-delay="250" className="flex flex-col gap-6">
             <h3 className="text-xl font-semibold">Hasil hitungan</h3>
 
             <div className="grid gap-6 sm:grid-cols-2">

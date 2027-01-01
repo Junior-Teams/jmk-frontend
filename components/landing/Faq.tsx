@@ -55,16 +55,16 @@ const faqItems: FaqItem[] = [
 
 export default function Faq() {
   return (
-    <section data-aos="fade-up" className="py-16 sm:py-20 lg:py-24">
+    <section id="faq" className="scroll-mt-24 py-16 sm:py-20 lg:py-24">
       <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
+          <p data-aos="fade-up" className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
             Pertanyaan Umum
           </p>
-          <h2 className="mt-3 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+          <h2 data-aos="fade-up" data-aos-delay="100" className="mt-3 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
             Masalah UMKM yang kami bantu selesaikan
           </h2>
-          <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">
+          <p data-aos="fade-up" data-aos-delay="200" className="mt-5 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">
             Marketify tidak hanya membantu mencatat. Platform ini membantu
             menghubungkan kondisi keuangan, kebutuhan stok, perencanaan biaya,
             dan pemasaran agar keputusan usaha bisa diambil dengan lebih tenang.
@@ -75,6 +75,8 @@ export default function Faq() {
           {faqItems.map((item, index) => (
             <details
               key={item.question}
+              data-aos="fade-up"
+              data-aos-delay={Math.min(index, 5) * 80}
               className="group"
               open={index === 0}
             >

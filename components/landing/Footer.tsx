@@ -20,7 +20,7 @@ export default function Footer() {
       <section className="bg-secondary">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <div className="flex flex-col items-center justify-between gap-8 sm:flex-row">
-            <div className="max-w-2xl">
+            <div data-aos="fade-up" className="max-w-2xl">
               <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">
                 Satu alur untuk operasional bisnis
               </p>
@@ -36,7 +36,9 @@ export default function Footer() {
 
             <Link
               href="/signup"
-              className="mt-8 inline-flex items-center justify-center gap-2 rounded-sm bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-[#5D473B] lg:mt-0"
+              data-aos="fade-up"
+              data-aos-delay="150"
+              className="mt-8 inline-flex items-center justify-center gap-2 rounded-sm bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-brand-700 lg:mt-0"
             >
               Mulai Bangun Bisnis Anda Tumbuh
               <ArrowRight className="size-4" aria-hidden="true" />

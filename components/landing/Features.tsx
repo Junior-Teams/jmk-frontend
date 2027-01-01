@@ -48,15 +48,15 @@ const features: Feature[] = [
 
 export default function LandingFeatures() {
   return (
-    <section id="features" data-aos="fade-up" className="scroll-mt-24 py-16 sm:py-20 lg:py-24">
+    <section id="features" className="scroll-mt-24 py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-3xl text-center">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
+        <p data-aos="fade-up" className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
           Fitur Utama
         </p>
-        <h2 className="mt-3 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+        <h2 data-aos="fade-up" data-aos-delay="100" className="mt-3 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
           Lima kemampuan utama untuk menjalankan usaha UMKM
         </h2>
-        <p className="mt-4 text-base leading-7 text-muted-foreground sm:text-lg">
+        <p data-aos="fade-up" data-aos-delay="200" className="mt-4 text-base leading-7 text-muted-foreground sm:text-lg">
           Dari pencatatan sampai pemasaran, Marketify membantu setiap
           langkah bisnis berjalan lebih terarah.
         </p>
@@ -69,6 +69,8 @@ export default function LandingFeatures() {
           return (
             <article
               key={feature.title}
+              data-aos="fade-up"
+              data-aos-delay={(index % 3) * 120}
               className={`flex min-h-[330px] flex-col rounded-md border border-border bg-card p-8 shadow-sm transition-transform duration-300 hover:-translate-y-1 lg:col-span-2 ${
                 index === 3 ? "lg:col-start-2" : ""
               }`}

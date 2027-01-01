@@ -124,6 +124,7 @@ export default function AgentLoopScroller({
                 stepRefs.current[index] = el;
               }}
               data-index={index}
+              data-aos="fade-up"
               className="relative flex flex-col gap-6 pb-14 lg:min-h-[70vh] lg:justify-center lg:pb-0 lg:pl-16"
             >
               <div className="flex items-center gap-3 lg:absolute lg:left-0 lg:top-1/2 lg:-translate-y-1/2">
@@ -167,7 +168,7 @@ export default function AgentLoopScroller({
         })}
       </div>
 
-      <div className="hidden lg:block">
+      <div data-aos="fade-up" data-aos-delay="150" className="hidden lg:block">
         <div className="sticky top-24 h-[calc(100vh-7rem)]">
           <div className="relative h-full">
             {steps.map((step, index) => (

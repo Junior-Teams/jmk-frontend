@@ -7,19 +7,18 @@ import { Button } from "../ui/button";
 export default function Hero() {
   return (
     <section
-      data-aos="fade-up"
       className="pb-16 pt-22 sm:pb-20 sm:pt-40 lg:pb-24 lg:pt-32"
     >
       <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-16">
         <div className="flex flex-col items-start gap-6">
-          <h1 className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+          <h1 className="animate-fade-up text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
           Connecting Your Brand To Customer.
           </h1>
 
-          <p className="max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
+          <p className="animate-fade-up [animation-delay:120ms] max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">
             Marketify adalah platform yang dirancang untuk membantu bisnis UMKM mengelola dan mengembangkan usaha mereka dengan lebih efektif. Dengan fitur-fitur yang lengkap, Marketify memungkinkan pengguna untuk mencatat transaksi, mengelola inventaris, memantau laporan keuangan, dan meningkatkan strategi pemasaran mereka.
           </p>
-          <div className="flex flex-row gap-6">
+          <div className="animate-fade-up [animation-delay:240ms] flex flex-row gap-6">
              <Button
              variant='outline'
             size="lg"
@@ -40,7 +39,7 @@ export default function Hero() {
          
         </div>
 
-        <div className="relative">
+        <div className="animate-fade-up [animation-delay:200ms] relative">
           <div className="absolute inset-8 -z-10 rounded-sm" />
           <div className="overflow-hidden rounded-sm">
             <Image

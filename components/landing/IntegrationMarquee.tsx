@@ -60,22 +60,24 @@ export default function IntegrationMarquee() {
 
   return (
     <section aria-labelledby="integrasi-title" className="py-16 sm:py-20 lg:py-24">
-      <div data-aos="fade-up" className="mx-auto max-w-3xl text-center">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
+      <div className="mx-auto max-w-3xl text-center">
+        <p data-aos="fade-up" className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">
           Integrasi
         </p>
         <h2
           id="integrasi-title"
+          data-aos="fade-up"
+          data-aos-delay="100"
           className="mt-3 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl"
         >
           Terhubung dengan alat yang sudah Anda pakai
         </h2>
-        <p className="mt-4 text-base leading-7 text-muted-foreground sm:text-lg">
+        <p data-aos="fade-up" data-aos-delay="200" className="mt-4 text-base leading-7 text-muted-foreground sm:text-lg">
           Iklan, chat pelanggan, dan kanal penjualan dikelola dari satu tempat.
         </p>
       </div>
 
-      <div className="relative mt-12 flex overflow-hidden py-4 mask-[linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+      <div data-aos="fade-up" data-aos-delay="250" className="relative mt-12 flex overflow-hidden py-4 mask-[linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
         <div className="flex w-max animate-marquee hover:paused">
           {row()}
           {row(true)}

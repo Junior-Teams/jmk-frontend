@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { AppSidebar } from "@/components/app-sidebar";
 import { SiteHeader } from "@/components/site-header";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import { CompleteProfileDialog } from "@/modules/auth/components/CompleteProfileDialog";
 
 export const metadata: Metadata = {
   title: {
@@ -29,6 +30,7 @@ export default function DashboardLayout({ children }: LayoutProps<"/dashboard">)
           <div className="@container/main flex flex-1 flex-col gap-2">{children}</div>
         </div>
       </SidebarInset>
+      <CompleteProfileDialog />
     </SidebarProvider>
   );
 }

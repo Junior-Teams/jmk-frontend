@@ -18,27 +18,14 @@ import {
   FieldSeparator,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
 import { registerAccount } from "../actions"
 import {
-  BUSINESS_CATEGORIES,
   registerSchema,
   type RegisterInput,
   type RegisterValues,
 } from "../schemas"
+import { CategorySelect } from "./CategorySelect"
 import { PasswordInput } from "./PasswordInput"
-
-const CATEGORY_ITEMS = BUSINESS_CATEGORIES.map((category) => ({
-  label: category,
-  value: category,
-}))
 
 export function RegisterForm({
   className,
@@ -118,30 +105,14 @@ export function RegisterForm({
             control={control}
             name="category"
             render={({ field }) => (
-              <Select
-                items={CATEGORY_ITEMS}
-                value={field.value || null}
-                onValueChange={(value) => field.onChange(value ?? "")}
-              >
-                <SelectTrigger
-                  id="category"
-                  ref={field.ref}
-                  onBlur={field.onBlur}
-                  aria-invalid={Boolean(errors.category)}
-                  className="h-12 w-full rounded-[4px] bg-background pr-3 pl-4 text-base data-[size=default]:h-12"
-                >
-                  <SelectValue placeholder="Pilih kategori usaha" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectGroup>
-                    {CATEGORY_ITEMS.map((item) => (
-                      <SelectItem key={item.value} value={item.value}>
-                        {item.label}
-                      </SelectItem>
-                    ))}
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
+              <CategorySelect
+                id="category"
+                value={field.value}
+                onChange={field.onChange}
+                onBlur={field.onBlur}
+                ref={field.ref}
+                invalid={Boolean(errors.category)}
+              />
             )}
           />
           <FieldError errors={[errors.category]} />

@@ -3,12 +3,30 @@ import type { JWT } from "next-auth/jwt";
 import CredentialsProvider from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";
 
+import { GOOGLE_BACKEND_ERROR } from "@/modules/auth/errors";
+
 const BACKEND_URL = process.env.BASE_URL_BACKEND?.replace(/\/+$/, "");
 
-type BackendLogin = {
-  token: string;
-  user: { id: string; email: string; role: string; businessProfile?: { businessName?: string } | null };
+// Backend JWTs expire after 7 days (backend-app/src/routes/auth.js); the
+// next-auth session must not outlive them.
+const SESSION_MAX_AGE = 7 * 24 * 60 * 60;
+
+type BackendUser = {
+  id: string;
+  email: string;
+  role: string;
+  businessProfile?: { businessName?: string; category?: string } | null;
+  /** False while a Google sign-up still has the placeholder profile. */
+  profileComplete?: boolean;
 };
+
+type BackendLogin = { token: string; user: BackendUser };
+
+class BackendError extends Error {
+  constructor(message: string, readonly status: number) {
+    super(message);
+  }
+}
 
 /** Reads `exp` from the backend JWT so the session knows when to ask for a new login. */
 function tokenExpiry(jwt: string): number | undefined {
@@ -35,14 +53,29 @@ async function backendAuth(path: "/api/auth/google" | "/api/auth/login", body: u
   return data;
 }
 
+/** GET /api/auth/me — the profile as the database has it right now. */
+async function backendMe(token: string): Promise<BackendUser> {
+  if (!BACKEND_URL) throw new BackendError("BASE_URL_BACKEND belum diisi di .env frontend.", 500);
+  const res = await fetch(`${BACKEND_URL}/api/auth/me`, {
+    headers: { authorization: `Bearer ${token}`, accept: "application/json" },
+    cache: "no-store",
+    signal: AbortSignal.timeout(10_000),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data?.user) {
+    throw new BackendError(data.error || `Gagal membaca profil (HTTP ${res.status}).`, res.status);
+  }
+  return data.user;
+}
+
 function withBackend(token: JWT, login: BackendLogin): JWT {
   token.backend = {
     token: login.token,
     expiresAt: tokenExpiry(login.token),
     userId: login.user.id,
     businessName: login.user.businessProfile?.businessName,
+    needsProfile: login.user.profileComplete === false,
   };
-  delete token.backendError;
   return token;
 }
 
@@ -73,20 +106,35 @@ export const authOptions: NextAuthOptions = {
       },
     }),
   ],
-  session: { strategy: "jwt" },
-  pages: { signIn: "/signin" },
+  session: { strategy: "jwt", maxAge: SESSION_MAX_AGE },
+  pages: { signIn: "/signin", error: "/signin" },
   callbacks: {
-    async jwt({ token, account, user }) {
-      if (account?.provider === "credentials" && user?.backendLogin) {
-        return withBackend(token, user.backendLogin);
+    async signIn({ user, account }) {
+      if (account?.provider !== "google") return true;
+      // Exchange Google's id_token for a backend session. If the backend
+      // refuses, no session is created at all (the user stays signed out).
+      try {
+        user.backendLogin = await backendAuth("/api/auth/google", { credential: account.id_token });
+        return true;
+      } catch (error) {
+        console.error("[auth] Google backend exchange failed:", error);
+        return `/signin?error=${GOOGLE_BACKEND_ERROR}`;
       }
-      if (account?.provider === "google") {
-        // Exchange Google's id_token for a backend session once, at sign-in.
+    },
+    async jwt({ token, user, trigger }) {
+      if (user?.backendLogin) return withBackend(token, user.backendLogin);
+
+      // useSession().update() re-syncs the profile from the backend. Whatever
+      // the browser sends with it is ignored, so the flag can't be faked.
+      if (trigger === "update" && token.backend) {
         try {
-          return withBackend(token, await backendAuth("/api/auth/google", { credential: account.id_token }));
+          const me = await backendMe(token.backend.token);
+          token.backend.businessName = me.businessProfile?.businessName;
+          token.backend.needsProfile = me.profileComplete === false;
         } catch (error) {
-          token.backendError = error instanceof Error ? error.message : "Gagal masuk ke backend.";
-          delete token.backend;
+          // Token rejected: drop it so the route guard sends the user to /signin.
+          if (error instanceof BackendError && error.status === 401) delete token.backend;
+          else console.error("[auth] profile sync failed:", error);
         }
       }
       return token;
@@ -98,7 +146,7 @@ export const authOptions: NextAuthOptions = {
         connected: Boolean(token.backend) && !expired,
         expired,
         businessName: token.backend?.businessName,
-        error: token.backendError,
+        needsProfile: Boolean(token.backend?.needsProfile),
       };
       return session;
     },

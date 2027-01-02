@@ -15,20 +15,27 @@ const password = z
   .min(8, "Password minimal 8 karakter.")
   .max(200, "Password maksimal 200 karakter.")
 
+const businessName = z
+  .string()
+  .trim()
+  .min(1, "Nama usaha wajib diisi.")
+  .max(120, "Nama usaha maksimal 120 karakter.")
+
+const category = z
+  .string()
+  .trim()
+  .min(1, "Kategori usaha wajib dipilih.")
+  .max(80, "Kategori usaha maksimal 80 karakter.")
+
 export const loginSchema = z.object({ email, password })
+
+/** PUT /api/auth/profile/setup — completes a Google sign-up's placeholder profile. */
+export const profileSchema = z.object({ businessName, category })
 
 export const registerSchema = z
   .object({
-    businessName: z
-      .string()
-      .trim()
-      .min(1, "Nama usaha wajib diisi.")
-      .max(120, "Nama usaha maksimal 120 karakter."),
-    category: z
-      .string()
-      .trim()
-      .min(1, "Kategori usaha wajib dipilih.")
-      .max(80, "Kategori usaha maksimal 80 karakter."),
+    businessName,
+    category,
     email,
     password,
     confirmPassword: z.string().min(1, "Konfirmasi password wajib diisi."),
@@ -39,6 +46,7 @@ export const registerSchema = z
   })
 
 export type LoginValues = z.infer<typeof loginSchema>
+export type ProfileValues = z.infer<typeof profileSchema>
 export type RegisterInput = z.input<typeof registerSchema>
 export type RegisterValues = z.output<typeof registerSchema>
 

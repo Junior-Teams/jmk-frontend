@@ -3,7 +3,12 @@ import "next-auth/jwt";
 
 type BackendLoginResult = {
   token: string;
-  user: { id: string; email: string; role: string; businessProfile?: { businessName?: string } | null };
+  user: {
+    id: string;
+    email: string;
+    role: string;
+    businessProfile?: { businessName?: string; category?: string } | null;
+  };
 };
 
 declare module "next-auth" {
@@ -16,7 +21,8 @@ declare module "next-auth" {
       connected: boolean;
       expired: boolean;
       businessName?: string;
-      error?: string;
+      /** Google sign-up still has the placeholder profile; <CompleteProfileDialog> asks for it. */
+      needsProfile: boolean;
     };
   }
 }
@@ -28,7 +34,7 @@ declare module "next-auth/jwt" {
       expiresAt?: number;
       userId: string;
       businessName?: string;
+      needsProfile?: boolean;
     };
-    backendError?: string;
   }
 }

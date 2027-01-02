@@ -21,7 +21,7 @@ async function proxy(req: NextRequest, ctx: RouteContext<"/api/backend/[...path]
   const session = await getToken({ req, secret: process.env.NEXTAUTH_SECRET });
   const backend = session?.backend;
   if (!backend || (backend.expiresAt && backend.expiresAt <= Date.now())) {
-    return error(401, session?.backendError ?? "Sesi berakhir. Silakan masuk ulang.", { reauth: true });
+    return error(401, "Sesi berakhir. Silakan masuk ulang.", { reauth: true });
   }
 
   const target = new URL(`/api/${path.map(encodeURIComponent).join("/")}`, BACKEND_URL);

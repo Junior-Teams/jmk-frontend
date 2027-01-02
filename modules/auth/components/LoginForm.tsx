@@ -18,6 +18,7 @@ import {
   FieldSeparator,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import { signInErrorMessage } from "../errors"
 import { loginSchema, type LoginValues } from "../schemas"
 import { PasswordInput } from "./PasswordInput"
 
@@ -26,7 +27,10 @@ export function LoginForm({
   ...props
 }: React.ComponentProps<"form">) {
   const router = useRouter()
-  const callbackUrl = useSearchParams().get("callbackUrl") ?? "/dashboard"
+  const searchParams = useSearchParams()
+  const callbackUrl = searchParams.get("callbackUrl") ?? "/dashboard"
+  // e.g. Google sign-in refused by the backend (/signin?error=GoogleBackend).
+  const redirectError = signInErrorMessage(searchParams.get("error"))
   const {
     register,
     handleSubmit,
@@ -101,7 +105,7 @@ export function LoginForm({
           <FieldError errors={[errors.password]} />
         </Field>
         <Field>
-          <FieldError errors={[errors.root?.server]} />
+          <FieldError errors={[errors.root?.server ?? (redirectError ? { message: redirectError } : undefined)]} />
           <Button type="submit" disabled={isSubmitting}>
             {isSubmitting && <Loader2 className="animate-spin" />}
             Login
